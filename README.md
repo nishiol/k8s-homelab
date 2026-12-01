@@ -100,6 +100,15 @@ includes to the local `wg` and `wg-quick` profiles and reloads them in place.
 sudo ./bootstrap/k3s/install-wg-easy-apparmor.sh
 ```
 
+On the node that runs FlareSolverr, load its profile before deploying the chart.
+The profile allows Selenium to terminate its Chromium processes on Ubuntu 26.04.
+Keep the file in `/etc/apparmor.d/` so AppArmor loads it on boot.
+
+```bash
+sudo install -m 0644 bootstrap/k3s/apparmor/homelab-flaresolverr /etc/apparmor.d/homelab-flaresolverr
+sudo apparmor_parser -r -T /etc/apparmor.d/homelab-flaresolverr
+```
+
 After the cluster is reachable, verify every node with the `longhornctl`
 version matching the installed Longhorn release:
 

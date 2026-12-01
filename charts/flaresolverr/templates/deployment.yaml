@@ -21,6 +21,15 @@ spec:
       containers:
         - name: flaresolverr
           image: "flaresolverr/flaresolverr:{{ .Chart.AppVersion }}"
+          {{- with .Values.localAppArmorProfile }}
+          securityContext:
+            appArmorProfile:
+              type: Localhost
+              localhostProfile: {{ . | quote }}
+          {{- end }}
+          {{- with .Values.resources }}
+          resources: {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - secretRef:
                 name: {{ required "existingSecret is required" .Values.existingSecret | quote }}

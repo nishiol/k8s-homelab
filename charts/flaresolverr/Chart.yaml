@@ -2,5 +2,5 @@ apiVersion: v2
 name: flaresolverr
 description: FlareSolverr is a proxy server to bypass Cloudflare protection
 type: application
-version: 0.1.2
+version: 0.1.3
 appVersion: "v3.5.2"
