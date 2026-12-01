@@ -9,8 +9,6 @@ spec:
       namespace: default
     - name: longhorn
       namespace: longhorn-system
-    - name: gluetun
-      namespace: gluetun
     - name: flaresolverr
       namespace: flaresolverr
   interval: 30m
@@ -31,9 +29,9 @@ spec:
     remediation:
       retries: 3
   upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
+    # Retry the new release after a database migration.
+    strategy:
+      name: RetryOnFailure
   values:
     hostName: prowlarr.nishiol.ru
     certIssuer: prod-issuer

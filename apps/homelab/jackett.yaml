@@ -9,8 +9,6 @@ spec:
       namespace: default
     - name: longhorn
       namespace: longhorn-system
-    - name: gluetun
-      namespace: gluetun
     - name: flaresolverr
       namespace: flaresolverr
   interval: 30m

@@ -1,16 +1,16 @@
 qbittorrent:
   hostName: qbittorrent.example.com
-  imageTag: "5.2.3"
+  imageTag: "5.3.1"
   torrentingPort: 6881
 radarr:
   hostName: radarr.example.com
-  imageTag: "6.3.0"
+  imageTag: "7.0.3"
 sonarr:
   hostName: sonarr.example.com
-  imageTag: "4.0.19"
+  imageTag: "4.0.20"
 jellyfin:
   hostName: jellyfin.example.com
-  imageTag: "10.11.11"
+  imageTag: "12.4ubu2604-ls61"
   transcodeCacheSize: 2Gi
 filebrowser:
   hostName: starr.example.com
@@ -20,11 +20,12 @@ mediaSize: 200Gi
 puid: 1000
 pgid: 1000
 mediaInitializer:
-  image: busybox:1.37.0
+  image: busybox:1.38.0
   directories:
     - /data/media/movies
     - /data/media/tv
-proxyUrl: "http://example.com:8080"
+# Optional Secret with the authenticated HTTP proxy URL for Jellyfin.
+existingSecret: ""
 noProxy: ".svc.cluster.local,localhost,127.0.0.1"
 nodeSelector:
   gpu: intel

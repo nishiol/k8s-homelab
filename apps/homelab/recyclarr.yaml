@@ -27,9 +27,9 @@ spec:
     remediation:
       retries: 3
   upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
+    # Retry the new release after a database migration.
+    strategy:
+      name: RetryOnFailure
   values:
     existingSecret: recyclarr-api-keys
     cronSchedule: "0 3 * * *"

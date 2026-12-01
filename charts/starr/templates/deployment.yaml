@@ -121,9 +121,23 @@ spec:
               value: "https://{{ .Values.jellyfin.hostName }}"
             - name: DOCKER_MODS
               value: "linuxserver/mods:jellyfin-opencl-intel"
-          envFrom:
-            - configMapRef:
-                name: {{ .Release.Name }}-proxy
+            {{- with .Values.existingSecret }}
+            - name: HTTP_PROXY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ . | quote }}
+                  key: proxy-url
+            - name: HTTPS_PROXY
+              value: "$(HTTP_PROXY)"
+            - name: http_proxy
+              value: "$(HTTP_PROXY)"
+            - name: https_proxy
+              value: "$(HTTP_PROXY)"
+            - name: NO_PROXY
+              value: {{ $.Values.noProxy | quote }}
+            - name: no_proxy
+              value: "$(NO_PROXY)"
+            {{- end }}
           ports:
             - containerPort: 8096
               protocol: TCP

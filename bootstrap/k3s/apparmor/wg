@@ -1,0 +1,3 @@
+# The WireGuard CLI inherits stdout/stderr sockets from wg-easy in containerd.
+unix (send, receive) type=stream peer=(label=cri-containerd.apparmor.d),
+unix (send, receive) type=stream peer=(label=unconfined),

@@ -2,8 +2,8 @@ radarr:
   baseUrl: http://radarr.example.com
 sonarr:
   baseUrl: http://sonarr.example.com
-# Existing Secret must contain radarr_api_key and sonarr_api_key keys.
+# Existing Secret must contain radarr_api_key, sonarr_api_key and recyclarr_api_key.
 existingSecret: ""
-cronSchedule: "@daily"
+cronSchedule: "0 0 * * *"
 timeZone: UTC
 nodeSelector: {}

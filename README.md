@@ -55,7 +55,7 @@ Set the path before validating or editing encrypted files:
 
 ```bash
 export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
-sops apps/homelab/secrets/gluetun-credentials.sops.yaml
+sops apps/homelab/secrets/jellyfin-proxy.sops.yaml
 ```
 
 Back up the identity separately from the repository. A clone cannot decrypt or
@@ -74,7 +74,7 @@ state and require separate backups.
 
 ## Install k3s
 
-The bootstrap scripts pin k3s to `v1.36.3+k3s1`. Before installing, configure
+The bootstrap scripts pin k3s to `v1.37.2+k3s1`. Before installing, configure
 DNS and prepare every Longhorn node:
 
 ```bash
@@ -90,6 +90,14 @@ claim Longhorn block devices:
 
 ```bash
 sudo systemctl disable --now multipathd.service multipathd.socket
+```
+
+On the Ubuntu 26.04 node that runs wg-easy, load the AppArmor rules
+for its Alpine container before deploying the application. The script adds
+includes to the local `wg` and `wg-quick` profiles and reloads them in place.
+
+```bash
+sudo ./bootstrap/k3s/install-wg-easy-apparmor.sh
 ```
 
 After the cluster is reachable, verify every node with the `longhornctl`
@@ -191,4 +199,4 @@ agent.
 To update Flux Operator, change its chart version in both
 `bootstrap/flux/bootstrap.sh` and `infrastructure/homelab/flux-operator.yaml`.
 The operator automatically applies compatible Flux patch releases selected by
-the `2.9.x` range in `clusters/homelab/flux-instance.yaml`.
+the `2.10.x` range in `clusters/homelab/flux-instance.yaml`.

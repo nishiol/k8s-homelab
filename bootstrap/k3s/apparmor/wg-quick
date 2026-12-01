@@ -1,0 +1,12 @@
+# The Alpine wg-easy image installs the wg-quick interpreter in /bin.
+file mr /bin/bash,
+# Alpine's coreutils are BusyBox applets and use the same live policy.
+file mrix /bin/busybox,
+file r /etc/passwd,
+file mrix /sbin/ip,
+file mrix /usr/sbin/xtables-legacy-multi,
+# iptables-legacy uses an IPv4 raw socket to configure NAT and filtering.
+capability net_raw,
+network inet raw,
+# xtables-legacy serializes rule updates using this advisory lock.
+file rwk /run/xtables.lock,

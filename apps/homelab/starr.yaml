@@ -9,8 +9,6 @@ spec:
       namespace: default
     - name: longhorn
       namespace: longhorn-system
-    - name: gluetun
-      namespace: gluetun
     - name: jackett
       namespace: jackett
   interval: 30m
@@ -31,9 +29,9 @@ spec:
     remediation:
       retries: 3
   upgrade:
-    cleanupOnFail: true
-    remediation:
-      retries: 3
+    # Retry the new release after a database migration.
+    strategy:
+      name: RetryOnFailure
   values:
     qbittorrent:
       hostName: qbittorrent.nishiol.ru
@@ -49,7 +47,7 @@ spec:
       hostName: starr.nishiol.ru
     certIssuer: prod-issuer
     mediaSize: 300Gi
-    proxyUrl: http://gluetun.gluetun:8080
+    existingSecret: jellyfin-proxy
     noProxy: .svc.cluster.local,localhost,127.0.0.1
     nodeSelector:
       cpu: medium

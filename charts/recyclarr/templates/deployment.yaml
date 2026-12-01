@@ -14,6 +14,8 @@ spec:
       app: {{ .Release.Name }}
   template:
     metadata:
+      annotations:
+        checksum/settings: {{ include (print $.Template.BasePath "/cm-settings.yaml") . | sha256sum }}
       labels:
         app: {{ .Release.Name }}
     spec:
@@ -24,8 +26,10 @@ spec:
         - name: recyclarr
           image: "recyclarr/recyclarr:{{ .Chart.AppVersion }}"
           env:
-            - name: CRON_SCHEDULE
-              value: {{ .Values.cronSchedule | quote }}
+            - name: RECYCLARR_API_KEY_FILE
+              value: /run/secrets/recyclarr/recyclarr_api_key
+            - name: ASPNETCORE_URLS
+              value: http://127.0.0.1:7982
             - name: TZ
               value: {{ .Values.timeZone | quote }}
           volumeMounts:
@@ -33,6 +37,10 @@ spec:
               mountPath: /config
             - name: quality-config
               mountPath: /config/configs
+            - name: settings
+              mountPath: /config/settings.yml
+              subPath: settings.yml
+              readOnly: true
             - name: api-keys
               mountPath: /run/secrets/recyclarr
               readOnly: true
@@ -43,6 +51,9 @@ spec:
         - name: quality-config
           configMap:
             name: {{ .Release.Name }}-quality-config
+        - name: settings
+          configMap:
+            name: {{ .Release.Name }}-settings
         - name: api-keys
           secret:
             secretName: {{ required "existingSecret is required" .Values.existingSecret | quote }}

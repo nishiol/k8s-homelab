@@ -7,7 +7,7 @@ metadata:
     app: {{ .Release.Name }}
 data:
   radarr.yaml: |-
-    # yaml-language-server: $schema=https://schemas.recyclarr.dev/v8/config-schema.json
+    # yaml-language-server: $schema=https://schemas.recyclarr.dev/v9/config-schema.json
     ################################################################################
     ## TRaSH Guides: Remux + WEB 2160p
     ##
@@ -82,7 +82,7 @@ data:
               - name: Remux + WEB 2160p
                 score: 0
   sonarr.yaml: |-
-    # yaml-language-server: $schema=https://schemas.recyclarr.dev/v8/config-schema.json
+    # yaml-language-server: $schema=https://schemas.recyclarr.dev/v9/config-schema.json
     ################################################################################
     ## TRaSH Guides: WEB-2160p (Alternative)
     ##
