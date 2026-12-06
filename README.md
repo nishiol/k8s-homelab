@@ -92,6 +92,20 @@ claim Longhorn block devices:
 sudo systemctl disable --now multipathd.service multipathd.socket
 ```
 
+On each Ubuntu 26.04 node running K3s with containerd `v2.3.7-k3s1`, apply
+the upstream AppArmor fix for signals and process tracing between processes
+with the same stacked container profile. Run this once after installing K3s.
+The change takes effect in running containers and persists across boots.
+
+```bash
+sudo ./bootstrap/k3s/install-containerd-apparmor.sh
+```
+
+When upgrading to K3s with the [containerd fix](https://github.com/containerd/containerd/pull/14487),
+remove the local `/etc/apparmor.d/cri-containerd.apparmor.d` file before the
+next scheduled node reboot. On that boot the bundled runtime loads its own
+profile. Verify intra-container signals again after the upgrade.
+
 On the Ubuntu 26.04 node that runs wg-easy, load the AppArmor rules
 for its Alpine container before deploying the application. The script adds
 includes to the local `wg` and `wg-quick` profiles and reloads them in place.
