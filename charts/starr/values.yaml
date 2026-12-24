@@ -4,13 +4,13 @@ qbittorrent:
   torrentingPort: 6881
 radarr:
   hostName: radarr.example.com
-  imageTag: "7.0.3"
+  imageTag: "7.1.2"
 sonarr:
   hostName: sonarr.example.com
   imageTag: "4.0.20"
 jellyfin:
   hostName: jellyfin.example.com
-  imageTag: "12.4ubu2604-ls61"
+  imageTag: "12.4ubu2604-ls65"
   transcodeCacheSize: 2Gi
 filebrowser:
   hostName: starr.example.com

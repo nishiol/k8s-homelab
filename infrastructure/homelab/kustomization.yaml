@@ -9,6 +9,7 @@ resources:
   - clusterissuer.yaml
   - flux-operator.yaml
   - traefik-extra.yaml
+  - snapshot-controller.yaml
   - longhorn.yaml
   - host-certificate.yaml
   - secrets/concierge-chart-registry.sops.yaml
