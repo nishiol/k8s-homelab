@@ -1,0 +1,5 @@
+# Share FlareSolverr's PROXY_URL, PROXY_USERNAME and PROXY_PASSWORD keys.
+existingSecret: ""
+allowedClients: []
+nodeSelector: {}
+resources: {}

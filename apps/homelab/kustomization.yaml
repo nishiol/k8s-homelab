@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - namespaces.yaml
   - flaresolverr.yaml
+  - byparr.yaml
   - jackett.yaml
   - prowlarr.yaml
   - starr.yaml

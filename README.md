@@ -197,6 +197,12 @@ For a local chart change, also increment `charts/<name>/Chart.yaml.version`.
 Local charts use `reconcileStrategy: Revision`, so every Git revision may create
 a new Helm revision even if the rendered manifests are unchanged.
 
+Byparr runs alongside FlareSolverr in the `flaresolverr` namespace. Its internal
+service at `http://byparr.flaresolverr.svc.cluster.local:8191` accepts traffic
+from the Prowlarr and Jackett pods. Both browser services read the
+`flaresolverr-proxy` Secret at startup. Restart both deployments after rotating
+the proxy credentials.
+
 All Flux Kustomizations use `prune: true`. Removing a HelmRelease uninstalls the
 release, and removing a Namespace can delete its PVCs and Secrets. Review the
 diff and take storage backups before committing resource removals.

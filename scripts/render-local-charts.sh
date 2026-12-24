@@ -27,6 +27,7 @@ render_release "$repo_root/infrastructure/homelab/clusterissuer.yaml" clusteriss
 render_release "$repo_root/infrastructure/homelab/traefik-extra.yaml" traefik-extra
 render_release "$repo_root/infrastructure/homelab/host-certificate.yaml" host-certificate
 render_release "$repo_root/apps/homelab/flaresolverr.yaml" flaresolverr
+render_release "$repo_root/apps/homelab/byparr.yaml" byparr
 render_release "$repo_root/apps/homelab/jackett.yaml" jackett
 render_release "$repo_root/apps/homelab/prowlarr.yaml" prowlarr
 render_release "$repo_root/apps/homelab/starr.yaml" starr
